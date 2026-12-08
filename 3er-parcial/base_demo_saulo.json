@@ -1,0 +1,36 @@
+{
+  "atomos": {
+    "p": "Juan estudia",
+    "q": "Juan entrega la tarea",
+    "r": "Juan aprueba el examen",
+    "s": "Juan recibe su certificado",
+    "t": "Juan puede graduarse"
+  },
+  "reglas": [
+    {
+      "id": "R1",
+      "texto": "Juan estudia",
+      "formula": "p"
+    },
+    {
+      "id": "R2",
+      "texto": "Juan entrega la tarea",
+      "formula": "q"
+    },
+    {
+      "id": "R3",
+      "texto": "Si Juan estudia y Juan entrega la tarea, entonces Juan aprueba el examen",
+      "formula": "((p ∧ q) → r)"
+    },
+    {
+      "id": "R4",
+      "texto": "Si Juan aprueba el examen, entonces Juan recibe su certificado",
+      "formula": "(r → s)"
+    },
+    {
+      "id": "R5",
+      "texto": "Si Juan recibe su certificado, entonces Juan puede graduarse",
+      "formula": "(s → t)"
+    }
+  ]
+}

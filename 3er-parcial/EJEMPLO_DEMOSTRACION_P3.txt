@@ -1,0 +1,5 @@
+Juan estudia
+Juan entrega la tarea
+Si Juan estudia y Juan entrega la tarea, entonces Juan aprueba el examen
+Si Juan aprueba el examen, entonces Juan recibe su certificado
+Si Juan recibe su certificado, entonces Juan puede graduarse
