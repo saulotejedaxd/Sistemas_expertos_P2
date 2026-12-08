@@ -1,6 +1,6 @@
 # Sistemas expertos · 3er parcial — Saulo Jaziel Tejeda Valle (23310404)
 
-**Continuación del motor del segundo parcial**, no un proyecto independiente: se mantienen `saulo_sistema_experto.py`, el analizador de conectivos, los **tableaux semánticos**, los átomos y la base JSON. Se agregan `p3_saulo.py`, `inferencia_p3.py`, `panel_p3.py` y `voz_p3.py`.
+**Continuación del motor del segundo parcial en el mismo repositorio**, en la carpeta `3er-parcial/`, conservando el código anterior en [`version_final/`](../version_final/): se mantienen `saulo_sistema_experto.py`, el analizador de conectivos, los **tableaux semánticos**, los átomos y la base JSON. Se agregan `p3_saulo.py`, `inferencia_p3.py`, `panel_p3.py` y `voz_p3.py`.
 
 ## Instalación y ejecución (Windows)
 
@@ -59,7 +59,7 @@ py -3 -m unittest test_conectores test_error_solo_si test_sistema -v
 
 ## Preparación del repositorio/commit
 
-Copiar esta carpeta como `3er-parcial/` dentro del **mismo repositorio del segundo parcial**, sin borrar `version_final/`. Sugerencia de commit: `feat(p3): inferencia hacia adelante y atras, voz y pruebas`. README y pruebas incluidos.
+Esta carpeta `3er-parcial/` ya está publicada dentro del **mismo repositorio público del segundo parcial**, y `version_final/` permanece intacta. El commit del tercer parcial incorpora los dos encadenamientos, la voz, las instrucciones y las pruebas.
 
 ## Entrega
 
