@@ -72,15 +72,11 @@ class TestInferencias(unittest.TestCase):
         a,at=kb('(p ∨ q)','¬p','(q → r)')
         self.assertEqual(hacia_atras(a,at,'r')['estado'],'DEMOSTRADA')
     def test_bases_originales_compatibles(self):
-        root = Path(__file__).resolve().parent
-        bases = [root / 'base_conocimiento_saulo.json', root / 'conocimiento_elsy.json']
-        disponibles = [ruta for ruta in bases if ruta.is_file()]
-        self.assertTrue(disponibles, 'Falta la base de conocimiento de esta entrega.')
-        for ruta in disponibles:
-            with self.subTest(base=ruta.name):
-                d = json.loads(ruta.read_text(encoding='utf-8'))
-                resultado = hacia_adelante(d['reglas'], d['atomos'])
-                self.assertIn(resultado['estado'], ('CONSISTENTE', 'INCONSISTENTE'))
+        ruta = Path(__file__).resolve().parent / 'base_conocimiento_saulo.json'
+        self.assertTrue(ruta.is_file(), f'No existe la base de conocimiento: {ruta}')
+        d = json.loads(ruta.read_text(encoding='utf-8'))
+        r = hacia_adelante(d['reglas'], d['atomos'])
+        self.assertIn(r['estado'], ('CONSISTENTE', 'INCONSISTENTE'))
     def test_sat_dpll_con_fuerza_bruta(self):
         random.seed(947)
         def rand_ast(depth):

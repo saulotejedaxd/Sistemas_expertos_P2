@@ -1,25 +1,14 @@
 # Sistemas expertos · 3er parcial — Saulo Jaziel Tejeda Valle (23310404)
 
-**Continuación del motor del segundo parcial en el mismo repositorio**, en la carpeta `3er-parcial/`, conservando el código anterior en [`version_final/`](../version_final/): se mantienen `saulo_sistema_experto.py`, el analizador de conectivos, los **tableaux semánticos**, los átomos y la base JSON. Se agregan `p3_saulo.py`, `inferencia_p3.py`, `panel_p3.py` y `voz_p3.py`.
+**Extensión de la versión final del segundo parcial**, basada en [Sistemas_expertos_P2/version_final](https://github.com/saulotejedaxd/Sistemas_expertos_P2/tree/main/version_final), publicada en este repositorio separado por solicitud del autor: se mantienen `saulo_sistema_experto.py`, el analizador de conectivos, los **tableaux semánticos**, los átomos y la base JSON. Se agregan `p3_saulo.py`, `inferencia_p3.py`, `panel_p3.py` y `voz_p3.py`.
 
 ## Instalación y ejecución (Windows)
 
-1. Instalar Python **3.10 o posterior** de https://www.python.org/downloads/ y habilitar Python en PATH.
+1. Instalar preferentemente **Python 3.13 de 64 bits** para la voz en Windows (PyAudio no ofrece wheels oficiales para todas las versiones posteriores) de https://www.python.org/downloads/ y habilitar Python en PATH.
 2. Descomprimir el ZIP completo (no abrir `.bat` dentro del ZIP).
 3. Ejecutar `Iniciar_Saulo.bat`, o `py -3 p3_saulo.py` en CMD desde esta carpeta.
-4. Para habilitar la **voz**, ejecutar `py -m pip install -r requirements-voz.txt`. Es opcional: los encadenamientos y el árbol funcionan sin los módulos de audio.
+4. Para habilitar la **voz**, ejecutar `py -3.13 -m pip install -r requirements-voz.txt` (con Python 3.13 instalado). Es opcional: los encadenamientos y el árbol funcionan sin los módulos de audio.
 5. Si Windows no detecta el micrófono, revisar los permisos en Configuración > Privacidad y seguridad > Micrófono. Para reconocimiento de audio se requiere **Internet**.
-
-**Importante en Windows con Python 3.15:** PyAudio 0.2.14 no proporciona ruedas precompiladas para esa versión de Python. Si `pip install -r requirements-voz.txt` falla compilando PyAudio, instala Python 3.13 de https://www.python.org/downloads/ y usa estos comandos desde la carpeta `3er-parcial`:
-
-```bat
-py -3.13 -m pip install -r requirements-voz.txt
-py -3.13 -c "import speech_recognition, pyttsx3, pyaudio; print('Voz lista')"
-py -3.13 p3_saulo.py --demo
-```
-
-Si la instalación falla, revisa las líneas finales del error de `pip`; las pruebas lógicas no necesitan el micrófono y pueden ejecutarse independientemente.
-
 
 ## Demostración rápida SIN modificar la base del parcial 2
 
@@ -70,8 +59,25 @@ py -3 -m unittest test_conectores test_error_solo_si test_sistema -v
 
 ## Preparación del repositorio/commit
 
-Esta carpeta `3er-parcial/` ya está publicada dentro del **mismo repositorio público del segundo parcial**, y `version_final/` permanece intacta. El commit del tercer parcial incorpora los dos encadenamientos, la voz, las instrucciones y las pruebas.
+Esta carpeta está publicada como `3er-parcial/` en [Sistemas-expertos-parcial3](https://github.com/saulotejedaxd/Sistemas-expertos-parcial3). Conserva copias del código y base de la `version_final/` del segundo parcial. **Aviso de la rúbrica:** el profesor pide el mismo repositorio del segundo parcial; esta ubicación es un repositorio nuevo elegido expresamente por el alumno. Si exige estrictamente un solo historial, habrá que incorporar esta carpeta también al repositorio P2.
 
 ## Entrega
 
 Grabar un video propio de **2 a 3 minutos** con pruebas reales del micrófono; ver `GUION_VIDEO_2-3_MIN.md`. Publicar el repositorio y entregar la URL de la carpeta `3er-parcial/`. El curso y la insignia son parte separada de la actividad; estos archivos se concentran solo en el programa.
+
+## Verificación auditada
+
+Las pruebas de regresión del segundo y tercer parcial no necesitan micrófono:
+
+```bat
+py -3.13 -m unittest test_p3 -v
+```
+
+Para probar las dependencias de audio desde la misma carpeta:
+
+```bat
+py -3.13 -m pip install -r requirements-voz.txt
+py -3.13 -c "import pyaudio, speech_recognition, pyttsx3; print('Dependencias de voz OK')"
+```
+
+La prueba de dependencias solo confirma las importaciones: **antes del video hay que comprobar micrófono y bocinas físicamente** en Windows. El programa transcribe mediante Google (`es-MX`, requiere Internet) y lee la respuesta mediante SAPI5/`pyttsx3`.

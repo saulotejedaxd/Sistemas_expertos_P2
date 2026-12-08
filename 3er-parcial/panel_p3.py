@@ -14,6 +14,7 @@ class PanelInferencia(ttk.Frame):
         self.agregar_regla=agregar_regla
         self.al_actualizar=al_actualizar or (lambda:None)
         self.escuchando=False
+        self.hablando=False
         self.meta=tk.StringVar(value='')
         self.ultimo=''
         self.respuesta_audio=''
@@ -101,14 +102,32 @@ class PanelInferencia(ttk.Frame):
         else:self.estado.set('Dictado descartado (no se guardó).')
 
     def leer(self):
+        if self.hablando:
+            self.estado.set('Ya se está reproduciendo una respuesta.')
+            return
         if not self.respuesta_audio:
-            messagebox.showinfo('Sin respuesta','Ejecuta primero un encadenamiento.');return
+            messagebox.showinfo('Sin respuesta','Ejecuta primero un encadenamiento.')
+            return
+        self.hablando=True
         self.estado.set('Reproduciendo respuesta en voz...')
+        texto=self.respuesta_audio
+
+        def terminar(estado, mensaje):
+            self.hablando=False
+            self.estado.set(mensaje)
+            if estado=='error':
+                messagebox.showwarning('Audio', mensaje)
+
         def worker():
-            try:r=('ok','Lectura terminada.') if hablar(self.respuesta_audio) is None else ('ok','Lectura terminada.')
-            except Exception as e:r=('error',str(e))
-            try:self.after(0,lambda:self.estado.set(r[1]))
-            except RuntimeError:pass
+            try:
+                hablar(texto)
+                r=('ok','Lectura terminada.')
+            except Exception as e:
+                r=('error','Error al reproducir audio: '+str(e))
+            try:
+                self.after(0,lambda:terminar(*r))
+            except RuntimeError:
+                pass
         threading.Thread(target=worker,daemon=True).start()
 
     def exportar(self):

@@ -26,16 +26,39 @@ def escuchar_espanol():
 
 
 def hablar(texto):
+    """Sintetiza el texto; en Windows inicializa COM en el hilo que habla.
+
+    La interfaz llama esta función desde un thread secundario: SAPI5 requiere
+    que cada hilo inicialice la biblioteca COM antes de crear sus objetos.
+    """
     try:
         import pyttsx3
     except ImportError as e:
-        raise RuntimeError('Falta pyttsx3. Ejecuta: py -m pip install -r requirements-voz.txt') from e
-    motor=pyttsx3.init()
-    motor.setProperty('rate', 165)
-    for voz in motor.getProperty('voices'):
-        datos=(str(voz.name)+' '+str(voz.id)+' '+str(getattr(voz,'languages',''))).lower()
-        if any(pal in datos for pal in ('spanish','español','es-mx','es_es','es-mx')):
-            motor.setProperty('voice',voz.id);break
-    motor.say(texto[:1500])
-    motor.runAndWait()
-    motor.stop()
+        raise RuntimeError('Falta pyttsx3. Ejecuta: py -3.13 -m pip install -r requirements-voz.txt') from e
+
+    import os
+    com = None
+    if os.name == 'nt':
+        import ctypes
+        com = ctypes.windll.ole32
+        resultado = com.CoInitialize(None)
+        if resultado not in (0, 1):
+            raise RuntimeError(f'No se pudo inicializar audio COM en Windows: HRESULT {resultado}')
+    motor = None
+    try:
+        motor = pyttsx3.init()
+        motor.setProperty('rate', 165)
+        for voz in motor.getProperty('voices'):
+            datos = (str(voz.name) + ' ' + str(voz.id) + ' ' + str(getattr(voz, 'languages', ''))).lower()
+            if any(pal in datos for pal in ('spanish', 'español', 'es-mx', 'es_es')):
+                motor.setProperty('voice', voz.id)
+                break
+        motor.say(texto[:1500])
+        motor.runAndWait()
+    finally:
+        try:
+            if motor is not None:
+                motor.stop()
+        finally:
+            if com is not None:
+                com.CoUninitialize()
