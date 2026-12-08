@@ -1,26 +1,37 @@
-# Sistemas Expertos — Segundo y tercer parcial
+# Sistemas Expertos — Saulo Jaziel Tejeda Valle
 
-**Saulo Jaziel Tejeda Valle · Registro 23310404 · CETI**
+**CETI · Registro 23310404 · Python**
 
-Esta entrega continúa el motor del segundo parcial. Se conservan las carpetas `version_1/`, `version_2/` y `version_final/` del repositorio [Sistemas_expertos_P2](https://github.com/saulotejedaxd/Sistemas_expertos_P2). El **tercer parcial** está en la carpeta [`3er-parcial/`](3er-parcial/).
+Repositorio académico para el desarrollo de un sistema experto basado en lógica proposicional. El proyecto permite registrar hechos y reglas en español, analizar su consistencia mediante árboles semánticos y demostrar conclusiones mediante mecanismos de inferencia.
 
-## Empezar en Windows
+## Versiones
 
-1. Instalar **Python 3.13** para habilitar las funciones de voz.
-2. Descargar y **descomprimir el repositorio completo**.
-3. Abrir `3er-parcial/` desde el Explorador de archivos, escribir `cmd` en la barra de direcciones y presionar Enter.
-4. Instalar dependencias y correr las pruebas:
+| Carpeta | Contenido |
+|---|---|
+| [`version_1/`](version_1/) | Desarrollo inicial del analizador. |
+| [`version_2/`](version_2/) | Evolución del análisis de reglas. |
+| [`version_final/`](version_final/) | Versión final del segundo parcial. |
+| [`3er-parcial/`](3er-parcial/) | Extensión con encadenamientos hacia adelante y atrás e interfaz de voz. |
+
+## Tercer parcial
+
+La extensión incorpora derivación de hechos, demostración de metas, trazas explicativas y entrada y salida de voz. Se conservan el analizador proposicional, el árbol semántico y la base de conocimiento del segundo parcial.
+
+**[Documentación técnica, instalación y pruebas del tercer parcial](3er-parcial/README.md)**
+
+### Ejecución rápida en Windows
+
+Con Python 3.13 instalado, abrir una consola dentro de `3er-parcial/` y ejecutar:
 
 ```bat
 py -3.13 -m pip install -r requirements-voz.txt
-py -3.13 -c "import pyaudio, speech_recognition, pyttsx3; print('VOZ LISTA')"
-py -3.13 -m unittest test_p3 test_conectores test_error_solo_si test_sistema test_voz_p3 -v
+py -3.13 p3_saulo.py
 ```
 
-5. Abrir la base original: `py -3.13 p3_saulo.py`. Para la demo de los encadenamientos y del micrófono sin alterar la base real: `py -3.13 p3_saulo.py --demo`.
+Para utilizar una base de demostración independiente:
 
-**[Instrucciones completas, errores comunes y video](3er-parcial/README.md)** · [Guion para el video](3er-parcial/GUION_VIDEO_2-3_MIN.md)
+```bat
+py -3.13 p3_saulo.py --demo
+```
 
-Las librerías instaladas no garantizan que el micrófono y las bocinas funcionen: esa prueba debe hacerse físicamente antes de grabar. El reconocimiento por voz necesita Internet.
-
-**Repositorio recomendado para la entrega:** https://github.com/saulotejedaxd/Sistemas_expertos_P2/tree/main/3er-parcial
+Las instrucciones completas de los encadenamientos, el uso del micrófono, los ejemplos y las pruebas se encuentran en el README del tercer parcial.
