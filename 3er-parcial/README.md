@@ -1,114 +1,120 @@
-# Sistemas Expertos — Tercer Parcial | Saulo Jaziel Tejeda Valle
+# Sistema experto con encadenamiento e interfaz de voz
 
-**Registro:** 23310404 · **CETI** · Python (interfaz Tkinter, razonamiento simbólico sin IA generativa).
+**Proyecto de Sistemas Expertos · Tercer parcial**  
+**Autor:** Saulo Jaziel Tejeda Valle · **Registro:** 23310404  
+**Institución:** Centro de Enseñanza Técnica Industrial (CETI)  
+**Lenguaje:** Python
 
-Esta entrega **extiende el programa del segundo parcial**. Conserva el analizador de oraciones en español, la base `base_conocimiento_saulo.json` (29 átomos y 32 reglas en la versión incluida), los tableaux semánticos y los modelos. El nuevo panel añade encadenamiento hacia adelante, hacia atrás y voz.
+## Descripción
 
-**Repositorio recomendado para entregar (mismo repositorio de P2):** https://github.com/saulotejedaxd/Sistemas_expertos_P2/tree/main/3er-parcial
+Sistema de representación del conocimiento y razonamiento proposicional. A partir de hechos y reglas redactados en español, el programa identifica proposiciones simples, construye expresiones lógicas y permite analizar su consistencia mediante árboles semánticos.
 
-**Copia adicional del tercer parcial:** https://github.com/saulotejedaxd/Sistemas-expertos-parcial3/tree/main/3er-parcial
+Esta versión amplía el desarrollo del segundo parcial con dos mecanismos de inferencia y una interfaz de entrada y salida por voz. El análisis lógico es determinista y utiliza reglas formales; el reconocimiento de voz se realiza mediante un servicio externo.
 
-## 1. Instalar y localizar la carpeta en Windows
+## Funcionalidades
 
-1. Instala **Python 3.13 de 64 bits** si aún no lo tienes: https://www.python.org/downloads/ . Puedes conservar otras versiones de Python instaladas.
-2. Descarga el repositorio como ZIP desde GitHub (**Code → Download ZIP**) y **extrae todo el ZIP**; no abras el `.bat` desde un ZIP comprimido.
-3. En el Explorador de archivos entra a la carpeta **`3er-parcial`**, donde están `p3_saulo.py`, `test_p3.py`, `test_sistema.py` y `requirements-voz.txt`.
-4. Escribe **`cmd` en la barra de direcciones** del Explorador y pulsa Enter. Así se abre CMD en la carpeta correcta, sin tener que adivinar rutas de OneDrive.
-5. Confirma la ubicación y la versión de Python, ejecutando **un comando por línea**:
+- Registro de hechos y reglas en español, con asignación y reutilización de átomos.
+- Interpretación de negación (`¬`), conjunción (`∧`), disyunción (`∨`), implicación (`→`) y equivalencia (`↔`).
+- Construcción y visualización de *tableaux* semánticos, con ramas abiertas o cerradas y modelos de verdad.
+- **Encadenamiento hacia adelante:** deducción de consecuencias a partir de los hechos, mostrando las reglas disparadas y su orden.
+- **Encadenamiento hacia atrás:** evaluación de una meta mediante hechos, reglas y submetas, con explicación de la derivación.
+- Comprobación semántica SAT para conclusiones que no pueden obtenerse mediante el disparo directo de reglas.
+- Dictado de hechos, reglas y metas, con confirmación de entrada y respuesta sintetizada por voz.
+- Almacenamiento de la base de conocimiento en JSON y exportación de explicaciones.
 
-```bat
-cd
-dir p3_saulo.py requirements-voz.txt test_p3.py test_sistema.py
-py -3.13 --version
-```
+## Requisitos
 
-Si usas **la carpeta que ya comprobaste** en tu equipo, también puedes entrar mediante:
+- Windows 10 u 11.
+- Python **3.13 de 64 bits**, recomendado por compatibilidad con las bibliotecas de audio.
+- Tkinter (incluido en la instalación habitual de Python para Windows).
+- Micrófono, salida de audio e Internet para las funciones de reconocimiento de voz.
 
-```bat
-cd /d "%USERPROFILE%\SistemasP3_CORREGIDO\Sistemas-expertos-parcial3-main\3er-parcial"
-```
+El razonamiento lógico y la visualización pueden utilizarse sin instalar las bibliotecas de audio.
 
-No copies esa ruta si extrajiste el programa en otro lugar. Si `dir` indica que no existe un archivo, **todavía estás en la carpeta equivocada**.
+## Instalación
 
-## 2. Instalar y comprobar el audio
-
-Desde la **misma carpeta `3er-parcial`**:
+1. Descargar y extraer el proyecto completo.
+2. Abrir la carpeta `3er-parcial`, donde se encuentran `p3_saulo.py` y `requirements-voz.txt`.
+3. Abrir una terminal en esa carpeta. En el Explorador de Windows puede escribirse `cmd` en la barra de direcciones.
+4. Instalar las dependencias de audio:
 
 ```bat
 py -3.13 -m pip install -r requirements-voz.txt
-py -3.13 -c "import speech_recognition, pyttsx3, pyaudio; print('VOZ LISTA')"
 ```
 
-La salida **`VOZ LISTA`** confirma que se importaron las librerías. **No confirma** que el micrófono ni las bocinas estén funcionando. El reconocimiento Google de `SpeechRecognition` necesita conexión a Internet; la respuesta hablada usa `pyttsx3`/Windows SAPI5.
+5. Verificar las importaciones:
 
-Si `pip` dice `No such file or directory: requirements-voz.txt`, vuelve al **paso 1** y corrige la carpeta. Si aparece `ModuleNotFoundError`, repite la instalación con `py -3.13`, no con `py -3` o `pip` de otra versión. Si el micrófono no se detecta, comprueba permisos en **Configuración de Windows → Privacidad → Micrófono** (en Windows 11, **Privacidad y seguridad → Micrófono**) y revisa el dispositivo predeterminado.
+```bat
+py -3.13 -c "import speech_recognition, pyttsx3, pyaudio; print('Dependencias de voz disponibles')"
+```
 
-Los avisos `Scripts ... not on PATH` durante la instalación **no significan que haya fallado** si termina con `Successfully installed`.
+La verificación anterior comprueba las bibliotecas, no el funcionamiento de los dispositivos físicos. El reconocimiento de voz requiere una conexión a Internet.
 
-## 3. Ejecutar las pruebas
+## Ejecución
 
-Ejecuta **cada línea por separado**, desde `3er-parcial`:
+**Base de conocimiento del proyecto:**
+
+```bat
+py -3.13 p3_saulo.py
+```
+
+También puede iniciarse mediante `Iniciar_Saulo.bat`.
+
+**Demostración independiente:**
+
+```bat
+py -3.13 p3_saulo.py --demo
+```
+
+O mediante `Demo_Saulo.bat`. Este modo utiliza `base_demo_saulo.json` y no sustituye la base principal `base_conocimiento_saulo.json`.
+
+## Uso de los encadenamientos y la voz
+
+En la pestaña **04 Inferencia + Voz (3P)**:
+
+1. **Hacia adelante:** seleccionar `Encadenamiento hacia ADELANTE` para consultar los hechos conocidos y el orden de las deducciones.
+2. **Hacia atrás:** escribir una meta reconocida por la base y seleccionar `Encadenamiento hacia ATRÁS` para mostrar la demostración y sus submetas.
+3. **Dictado:** seleccionar `Dictar HECHO`, `Dictar REGLA` o `Dictar META`, según el tipo de entrada. Las nuevas reglas y hechos se confirman antes de guardarse.
+4. **Respuesta hablada:** al reconocer una meta, el sistema consulta la base y reproduce el resultado. `Leer respuesta` permite repetir la síntesis.
+
+La ventana también conserva las secciones **Base de conocimiento**, **Árbol semántico** y **Modelos**.
+
+### Caso de demostración
+
+La base `base_demo_saulo.json` incluye los hechos «Juan estudia» y «Juan entrega la tarea», además de reglas para aprobar el examen, recibir un certificado y graduarse.
+
+- **Inferencia hacia adelante:** a partir de los hechos, se disparan las reglas `R3`, `R4` y `R5` hasta concluir que Juan puede graduarse.
+- **Inferencia hacia atrás:** meta `Juan puede graduarse`; la explicación descompone el objetivo en condiciones previas hasta llegar a los hechos.
+- **Consulta por voz:** al seleccionar `Dictar META`, pronunciar «Juan puede graduarse» para solicitar la demostración y escuchar el resultado.
+
+## Pruebas automatizadas
+
+Desde la carpeta `3er-parcial`:
 
 ```bat
 py -3.13 -m unittest test_p3 -v
 py -3.13 -m unittest test_conectores test_error_solo_si test_sistema test_voz_p3 -v
 ```
 
-**Resultados esperados con esta versión:** 17 pruebas del motor P3 + 21 pruebas de los demás módulos = **38 pruebas en total**, terminando en `OK`. Si se ve `FAILED`, lee el detalle; no es un resultado correcto. Las pruebas de audio son simuladas y no sustituyen la comprobación física.
+La batería incluida contiene **38 pruebas** que verifican el análisis lógico, los encadenamientos, la compatibilidad de la base y partes de la interfaz de voz mediante simulaciones. La captura del micrófono y la reproducción por bocinas deben comprobarse en el equipo de ejecución.
 
-**Si tienes una copia vieja y ves `UnicodeEncodeError` o el fallo `test_largo`:** actualiza `test_sistema.py` desde el repositorio y vuelve a ejecutar las pruebas. La versión corregida lee y escribe UTF-8 explícitamente:
+## Organización del código
 
-```bat
-curl.exe -fL "https://raw.githubusercontent.com/saulotejedaxd/Sistemas_expertos_P2/main/3er-parcial/test_sistema.py" -o test_sistema.py
-```
+| Archivo | Función |
+|---|---|
+| `saulo_sistema_experto.py` | Analizador, interfaz y árboles del segundo parcial. |
+| `base_conocimiento_saulo.json` | Base principal de conocimiento. |
+| `p3_saulo.py` | Punto de entrada de la versión extendida. |
+| `inferencia_p3.py` | Encadenamiento y validación semántica. |
+| `panel_p3.py` | Controles de inferencia y voz. |
+| `voz_p3.py` | Reconocimiento y síntesis de voz. |
+| `base_demo_saulo.json` | Datos de demostración independientes. |
+| `test_*.py` | Pruebas automatizadas. |
 
-También puedes **descargar de nuevo el repositorio entero** para evitar mezclar archivos viejos con archivos nuevos.
+## Alcance
 
-## 4. Abrir el programa
+El reconocimiento de expresiones en español sigue una gramática definida; las paráfrasis no se interpretan necesariamente como la misma proposición. Una meta puede resultar **demostrada**, **refutada** o **indeterminada**. Si la base es inconsistente, el sistema lo indica sin asumir conclusiones arbitrarias. El dictado depende del dispositivo de entrada y de la disponibilidad del servicio de reconocimiento de voz.
 
-**Modo normal (conserva la base de Saulo):**
+## Repositorio y antecedentes
 
-```bat
-py -3.13 p3_saulo.py
-```
-
-O doble clic en `Iniciar_Saulo.bat`.
-
-**Modo demostración (usa `base_demo_saulo.json` independiente):**
-
-```bat
-py -3.13 p3_saulo.py --demo
-```
-
-O doble clic en `Demo_Saulo.bat`. Este modo es el recomendado para grabar el video sin modificar los 29 átomos y 32 reglas de la base principal.
-
-## 5. Demostrar el funcionamiento (2–3 minutos)
-
-En la pestaña **`04 Inferencia + Voz (3P)`** y con el **modo demo** abierto:
-
-1. **Adelante:** pulsa **`Encadenamiento hacia ADELANTE`**. Se muestran hechos y disparos de `R3`, `R4` y `R5` hasta obtener `Juan puede graduarse`.
-2. **Atrás:** en **Meta** escribe exactamente **`Juan puede graduarse`** y pulsa **`Encadenamiento hacia ATRÁS`**. Aparecen las submetas y la justificación.
-3. **Voz:** pulsa **`Dictar META`** y di **«Juan puede graduarse»**. El sistema debe transcribir la meta, analizarla y **leer una respuesta**. Usa **`Leer respuesta`** para repetirla si es necesario.
-4. **Dictar hechos/reglas:** `Dictar HECHO` o `Dictar REGLA` escucha una oración y muestra una confirmación antes de guardarla. El dictado no importa archivos MP3/WAV directamente.
-5. Graba pantalla y audio del equipo/micrófono. Debe escucharse tanto la pregunta como la respuesta. Consulta `GUION_VIDEO_2-3_MIN.md`.
-
-La meta debe coincidir con el **texto de un átomo registrado** o su identificador (por ejemplo `p`). Para otras preguntas, crea antes hechos y reglas que contengan los átomos correspondientes.
-
-## 6. Qué conserva del segundo parcial y alcance de la lógica
-
-- `saulo_sistema_experto.py`: interfaz oscura, analizador en español, árboles semánticos y modelos.
-- `base_conocimiento_saulo.json`: base original. **No la sustituyas por la de Elsy.**
-- `inferencia_p3.py`: inferencia y comprobación SAT para fórmulas que no admiten disparo Horn directo.
-- `panel_p3.py`: pestaña gráfica de encadenamientos, micrófono y explicación.
-- `voz_p3.py`: voz a texto (`SpeechRecognition`/PyAudio) y texto a voz (`pyttsx3`).
-- `test_p3.py`, `test_sistema.py` y `test_voz_p3.py`: pruebas automatizadas.
-
-La ausencia de una prueba no implica falsedad: la meta puede quedar **INDETERMINADA**. Una base inconsistente se señala como **INCONSISTENTE**, sin extraer conclusiones arbitrarias. El reconocimiento del español se limita a la gramática del programa y no interpreta cualquier frase ambigua.
-
-## 7. Entrega en GitHub
-
-La carpeta `3er-parcial/` ya se encuentra en el **mismo repositorio de segundo parcial**, sin eliminar `version_1/`, `version_2/` o `version_final/`. Entregar esta URL pública:
-
-https://github.com/saulotejedaxd/Sistemas_expertos_P2/tree/main/3er-parcial
-
-Adjunta el video de 2–3 minutos y sigue el procedimiento de **Entregar** del aula. Las actividades externas de la insignia no forman parte de este programa.
+La evolución del proyecto se conserva en [Sistemas_expertos_P2](https://github.com/saulotejedaxd/Sistemas_expertos_P2), con las versiones anteriores y la carpeta [`3er-parcial`](https://github.com/saulotejedaxd/Sistemas_expertos_P2/tree/main/3er-parcial). También existe una [copia independiente del tercer parcial](https://github.com/saulotejedaxd/Sistemas-expertos-parcial3).
