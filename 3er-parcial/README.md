@@ -10,6 +10,17 @@
 4. Para habilitar la **voz**, ejecutar `py -m pip install -r requirements-voz.txt`. Es opcional: los encadenamientos y el árbol funcionan sin los módulos de audio.
 5. Si Windows no detecta el micrófono, revisar los permisos en Configuración > Privacidad y seguridad > Micrófono. Para reconocimiento de audio se requiere **Internet**.
 
+**Importante en Windows con Python 3.15:** PyAudio 0.2.14 no proporciona ruedas precompiladas para esa versión de Python. Si `pip install -r requirements-voz.txt` falla compilando PyAudio, instala Python 3.13 de https://www.python.org/downloads/ y usa estos comandos desde la carpeta `3er-parcial`:
+
+```bat
+py -3.13 -m pip install -r requirements-voz.txt
+py -3.13 -c "import speech_recognition, pyttsx3, pyaudio; print('Voz lista')"
+py -3.13 p3_saulo.py --demo
+```
+
+Si la instalación falla, revisa las líneas finales del error de `pip`; las pruebas lógicas no necesitan el micrófono y pueden ejecutarse independientemente.
+
+
 ## Demostración rápida SIN modificar la base del parcial 2
 
 Ejecuta `Demo_Saulo.bat` y utiliza la meta `Juan puede graduarse`. La base de prueba se guarda en `base_demo_saulo.json`, independiente de la base original. Se recomienda esta opción para grabar el video y mostrar las cadenas R3, R4 y R5.
