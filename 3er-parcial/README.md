@@ -1,83 +1,114 @@
-# Sistemas expertos · 3er parcial — Saulo Jaziel Tejeda Valle (23310404)
+# Sistemas Expertos — Tercer Parcial | Saulo Jaziel Tejeda Valle
 
-**Extensión de la versión final del segundo parcial**, basada en [Sistemas_expertos_P2/version_final](https://github.com/saulotejedaxd/Sistemas_expertos_P2/tree/main/version_final), publicada en este repositorio separado por solicitud del autor: se mantienen `saulo_sistema_experto.py`, el analizador de conectivos, los **tableaux semánticos**, los átomos y la base JSON. Se agregan `p3_saulo.py`, `inferencia_p3.py`, `panel_p3.py` y `voz_p3.py`.
+**Registro:** 23310404 · **CETI** · Python (interfaz Tkinter, razonamiento simbólico sin IA generativa).
 
-## Instalación y ejecución (Windows)
+Esta entrega **extiende el programa del segundo parcial**. Conserva el analizador de oraciones en español, la base `base_conocimiento_saulo.json` (29 átomos y 32 reglas en la versión incluida), los tableaux semánticos y los modelos. El nuevo panel añade encadenamiento hacia adelante, hacia atrás y voz.
 
-1. Instalar preferentemente **Python 3.13 de 64 bits** para la voz en Windows (PyAudio no ofrece wheels oficiales para todas las versiones posteriores) de https://www.python.org/downloads/ y habilitar Python en PATH.
-2. Descomprimir el ZIP completo (no abrir `.bat` dentro del ZIP).
-3. Ejecutar `Iniciar_Saulo.bat`, o `py -3 p3_saulo.py` en CMD desde esta carpeta.
-4. Para habilitar la **voz**, ejecutar `py -3.13 -m pip install -r requirements-voz.txt` (con Python 3.13 instalado). Es opcional: los encadenamientos y el árbol funcionan sin los módulos de audio.
-5. Si Windows no detecta el micrófono, revisar los permisos en Configuración > Privacidad y seguridad > Micrófono. Para reconocimiento de audio se requiere **Internet**.
+**Repositorio recomendado para entregar (mismo repositorio de P2):** https://github.com/saulotejedaxd/Sistemas_expertos_P2/tree/main/3er-parcial
 
-## Demostración rápida SIN modificar la base del parcial 2
+**Copia adicional del tercer parcial:** https://github.com/saulotejedaxd/Sistemas-expertos-parcial3/tree/main/3er-parcial
 
-Ejecuta `Demo_Saulo.bat` y utiliza la meta `Juan puede graduarse`. La base de prueba se guarda en `base_demo_saulo.json`, independiente de la base original. Se recomienda esta opción para grabar el video y mostrar las cadenas R3, R4 y R5.
+## 1. Instalar y localizar la carpeta en Windows
 
-## Cómo usar el motor del 2.º y del 3.er parcial
-
-En las pestañas **01 Base**, **02 Árbol** y **03 Modelos** permanecen las herramientas del segundo parcial. Para agregar reglas, abrir «01 Base», escribir **una oración por línea** y pulsar «Analizar y guardar». No se deben confundir **hechos** con **condicionales**: «Juan estudia» establece un hecho; «Si Juan estudia, entonces Juan aprueba el examen» solo registra la implicación, y no demuestra por sí sola que estudie ni que apruebe.
-
-La pestaña **04 Inferencia + Voz (3P)** introduce los requisitos nuevos:
-
-- **Encadenamiento hacia adelante:** pulsa «Encadenamiento hacia ADELANTE». Muestra los hechos disponibles, las reglas que se disparan **en orden** y cada conclusión. Se detiene cuando llega al punto fijo. Para expresiones no Horn, el motor usa además una prueba SAT exacta para deducir literales válidos, diferenciándola explícitamente de los disparos.
-- **Encadenamiento hacia atrás:** escribe una **meta** usando un identificador (`p`, `¬q`) o el **texto literal** de un átomo («Juan aprueba el examen», «no Juan estudia»), y pulsa «Encadenamiento hacia ATRÁS». Se presentan submetas, reglas y premisas. Si una conclusión solo puede establecerse usando fórmulas generales, se etiqueta como **SAT**, no se inventa una cadena de reglas.
-- **Voz:** «Dictar REGLA»/«Dictar HECHO» activa el micrófono, pasa el audio a texto y solicita **confirmación antes de guardar**. «Dictar META» transcribe, consulta y **responde automáticamente por voz**. Tras confirmar un hecho o una regla dictados, también confirma el guardado por voz. «Leer respuesta» permite repetirla. El micrófono usa `SpeechRecognition` + `PyAudio` y el servicio Google de transcripción `es-MX`; requiere Internet y puede estar sujeto a límites del proveedor. `pyttsx3` sintetiza la respuesta sin conexión.
-- **Guardar explicación:** exporta a TXT los disparos, submetas y conclusiones para documentar el video.
-
-## Ejemplo reproducible (usar en base vacía temporal para no mezclar con tu práctica)
-
-Copia las líneas de `EJEMPLO_DEMOSTRACION_P3.txt` en una base de prueba:
-
-```text
-Juan estudia
-Juan entrega la tarea
-Si Juan estudia y Juan entrega la tarea, entonces Juan aprueba el examen
-Si Juan aprueba el examen, entonces Juan recibe su certificado
-Si Juan recibe su certificado, entonces Juan puede graduarse
-```
-
-**Adelante:** las reglas condicionales se disparan en cadena y concluyen que Juan puede graduarse.
-**Atrás:** meta «Juan puede graduarse»; muestra primero la meta, después que necesita certificado, después examen, y finalmente los hechos estudiar y entregar tarea.
-**Voz:** dicta «Juan estudia» como hecho a una base de demostración; confirma la transcripción y usa «Leer respuesta».
-
-## Alcance y exactitud lógica
-
-- Base inconsistente → `INCONSISTENTE`, sin presentar conclusiones por explosión lógica.
-- No poder demostrar `p` **no** implica demostrar `¬p` (mundo abierto). Estado `INDETERMINADA` si ambos son posibles.
-- Fórmulas `∨`, `↔`, negaciones compuestas y otras expresiones pueden necesitar la **verificación semántica SAT**; no se consideran reglas Horn disparables cuando su consecuente no es una conjunción de literales.
-- «No Juan estudia» y `¬p` son negación **explícita**; el reconocimiento exacto del español sigue limitado a la gramática documentada del segundo parcial. Los sinónimos no se asumen equivalentes automáticamente.
-- El SAT utiliza DPLL con CNF de Tseitin, sin IA ni servicios externos. La transcripción de voz sí usa un servicio externo de voz a texto.
-- Para una base extensa, el SAT puede tardar más que el encadenamiento Horn. Ejecuta primero las pruebas con un ejemplo pequeño.
-
-## Pruebas
+1. Instala **Python 3.13 de 64 bits** si aún no lo tienes: https://www.python.org/downloads/ . Puedes conservar otras versiones de Python instaladas.
+2. Descarga el repositorio como ZIP desde GitHub (**Code → Download ZIP**) y **extrae todo el ZIP**; no abras el `.bat` desde un ZIP comprimido.
+3. En el Explorador de archivos entra a la carpeta **`3er-parcial`**, donde están `p3_saulo.py`, `test_p3.py`, `test_sistema.py` y `requirements-voz.txt`.
+4. Escribe **`cmd` en la barra de direcciones** del Explorador y pulsa Enter. Así se abre CMD en la carpeta correcta, sin tener que adivinar rutas de OneDrive.
+5. Confirma la ubicación y la versión de Python, ejecutando **un comando por línea**:
 
 ```bat
-py -3 -m unittest test_p3 -v
-py -3 -m unittest test_conectores test_error_solo_si test_sistema -v
+cd
+dir p3_saulo.py requirements-voz.txt test_p3.py test_sistema.py
+py -3.13 --version
 ```
 
-## Preparación del repositorio/commit
-
-Esta carpeta está publicada como `3er-parcial/` en [Sistemas-expertos-parcial3](https://github.com/saulotejedaxd/Sistemas-expertos-parcial3). Conserva copias del código y base de la `version_final/` del segundo parcial. **Aviso de la rúbrica:** el profesor pide el mismo repositorio del segundo parcial; esta ubicación es un repositorio nuevo elegido expresamente por el alumno. Si exige estrictamente un solo historial, habrá que incorporar esta carpeta también al repositorio P2.
-
-## Entrega
-
-Grabar un video propio de **2 a 3 minutos** con pruebas reales del micrófono; ver `GUION_VIDEO_2-3_MIN.md`. Publicar el repositorio y entregar la URL de la carpeta `3er-parcial/`. El curso y la insignia son parte separada de la actividad; estos archivos se concentran solo en el programa.
-
-## Verificación auditada
-
-Las pruebas de regresión del segundo y tercer parcial no necesitan micrófono:
+Si usas **la carpeta que ya comprobaste** en tu equipo, también puedes entrar mediante:
 
 ```bat
-py -3.13 -m unittest test_p3 -v
+cd /d "%USERPROFILE%\SistemasP3_CORREGIDO\Sistemas-expertos-parcial3-main\3er-parcial"
 ```
 
-Para probar las dependencias de audio desde la misma carpeta:
+No copies esa ruta si extrajiste el programa en otro lugar. Si `dir` indica que no existe un archivo, **todavía estás en la carpeta equivocada**.
+
+## 2. Instalar y comprobar el audio
+
+Desde la **misma carpeta `3er-parcial`**:
 
 ```bat
 py -3.13 -m pip install -r requirements-voz.txt
-py -3.13 -c "import pyaudio, speech_recognition, pyttsx3; print('Dependencias de voz OK')"
+py -3.13 -c "import speech_recognition, pyttsx3, pyaudio; print('VOZ LISTA')"
 ```
 
-La prueba de dependencias solo confirma las importaciones: **antes del video hay que comprobar micrófono y bocinas físicamente** en Windows. El programa transcribe mediante Google (`es-MX`, requiere Internet) y lee la respuesta mediante SAPI5/`pyttsx3`.
+La salida **`VOZ LISTA`** confirma que se importaron las librerías. **No confirma** que el micrófono ni las bocinas estén funcionando. El reconocimiento Google de `SpeechRecognition` necesita conexión a Internet; la respuesta hablada usa `pyttsx3`/Windows SAPI5.
+
+Si `pip` dice `No such file or directory: requirements-voz.txt`, vuelve al **paso 1** y corrige la carpeta. Si aparece `ModuleNotFoundError`, repite la instalación con `py -3.13`, no con `py -3` o `pip` de otra versión. Si el micrófono no se detecta, comprueba permisos en **Configuración de Windows → Privacidad → Micrófono** (en Windows 11, **Privacidad y seguridad → Micrófono**) y revisa el dispositivo predeterminado.
+
+Los avisos `Scripts ... not on PATH` durante la instalación **no significan que haya fallado** si termina con `Successfully installed`.
+
+## 3. Ejecutar las pruebas
+
+Ejecuta **cada línea por separado**, desde `3er-parcial`:
+
+```bat
+py -3.13 -m unittest test_p3 -v
+py -3.13 -m unittest test_conectores test_error_solo_si test_sistema test_voz_p3 -v
+```
+
+**Resultados esperados con esta versión:** 17 pruebas del motor P3 + 21 pruebas de los demás módulos = **38 pruebas en total**, terminando en `OK`. Si se ve `FAILED`, lee el detalle; no es un resultado correcto. Las pruebas de audio son simuladas y no sustituyen la comprobación física.
+
+**Si tienes una copia vieja y ves `UnicodeEncodeError` o el fallo `test_largo`:** actualiza `test_sistema.py` desde el repositorio y vuelve a ejecutar las pruebas. La versión corregida lee y escribe UTF-8 explícitamente:
+
+```bat
+curl.exe -fL "https://raw.githubusercontent.com/saulotejedaxd/Sistemas_expertos_P2/main/3er-parcial/test_sistema.py" -o test_sistema.py
+```
+
+También puedes **descargar de nuevo el repositorio entero** para evitar mezclar archivos viejos con archivos nuevos.
+
+## 4. Abrir el programa
+
+**Modo normal (conserva la base de Saulo):**
+
+```bat
+py -3.13 p3_saulo.py
+```
+
+O doble clic en `Iniciar_Saulo.bat`.
+
+**Modo demostración (usa `base_demo_saulo.json` independiente):**
+
+```bat
+py -3.13 p3_saulo.py --demo
+```
+
+O doble clic en `Demo_Saulo.bat`. Este modo es el recomendado para grabar el video sin modificar los 29 átomos y 32 reglas de la base principal.
+
+## 5. Demostrar el funcionamiento (2–3 minutos)
+
+En la pestaña **`04 Inferencia + Voz (3P)`** y con el **modo demo** abierto:
+
+1. **Adelante:** pulsa **`Encadenamiento hacia ADELANTE`**. Se muestran hechos y disparos de `R3`, `R4` y `R5` hasta obtener `Juan puede graduarse`.
+2. **Atrás:** en **Meta** escribe exactamente **`Juan puede graduarse`** y pulsa **`Encadenamiento hacia ATRÁS`**. Aparecen las submetas y la justificación.
+3. **Voz:** pulsa **`Dictar META`** y di **«Juan puede graduarse»**. El sistema debe transcribir la meta, analizarla y **leer una respuesta**. Usa **`Leer respuesta`** para repetirla si es necesario.
+4. **Dictar hechos/reglas:** `Dictar HECHO` o `Dictar REGLA` escucha una oración y muestra una confirmación antes de guardarla. El dictado no importa archivos MP3/WAV directamente.
+5. Graba pantalla y audio del equipo/micrófono. Debe escucharse tanto la pregunta como la respuesta. Consulta `GUION_VIDEO_2-3_MIN.md`.
+
+La meta debe coincidir con el **texto de un átomo registrado** o su identificador (por ejemplo `p`). Para otras preguntas, crea antes hechos y reglas que contengan los átomos correspondientes.
+
+## 6. Qué conserva del segundo parcial y alcance de la lógica
+
+- `saulo_sistema_experto.py`: interfaz oscura, analizador en español, árboles semánticos y modelos.
+- `base_conocimiento_saulo.json`: base original. **No la sustituyas por la de Elsy.**
+- `inferencia_p3.py`: inferencia y comprobación SAT para fórmulas que no admiten disparo Horn directo.
+- `panel_p3.py`: pestaña gráfica de encadenamientos, micrófono y explicación.
+- `voz_p3.py`: voz a texto (`SpeechRecognition`/PyAudio) y texto a voz (`pyttsx3`).
+- `test_p3.py`, `test_sistema.py` y `test_voz_p3.py`: pruebas automatizadas.
+
+La ausencia de una prueba no implica falsedad: la meta puede quedar **INDETERMINADA**. Una base inconsistente se señala como **INCONSISTENTE**, sin extraer conclusiones arbitrarias. El reconocimiento del español se limita a la gramática del programa y no interpreta cualquier frase ambigua.
+
+## 7. Entrega en GitHub
+
+La carpeta `3er-parcial/` ya se encuentra en el **mismo repositorio de segundo parcial**, sin eliminar `version_1/`, `version_2/` o `version_final/`. Entregar esta URL pública:
+
+https://github.com/saulotejedaxd/Sistemas_expertos_P2/tree/main/3er-parcial
+
+Adjunta el video de 2–3 minutos y sigue el procedimiento de **Entregar** del aula. Las actividades externas de la insignia no forman parte de este programa.
